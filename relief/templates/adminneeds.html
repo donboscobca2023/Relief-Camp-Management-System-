@@ -1,0 +1,30 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+
+        <table id="basic-datatables" class="display table table-striped table-hover">
+        <thead>
+        <tr>
+            <th>Needs</th>
+            <th>Current Date</th>
+            <th>Status</th>
+            <th>Options</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for need in needs %}
+        <tr>
+            <td>{{ need.needs }}</td>
+            <td>{{ need.currentdate }}</td>
+        {% if need.reply %}
+            <td>{{ need.reply }}</td>
+        {%else %}
+        <td></td>
+        {% endif %}
+            <td><a href="{% url 'reply' need.id %}">REPLY</a></td>
+
+        </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+        </center>
+{% endblock %}   

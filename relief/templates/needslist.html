@@ -1,0 +1,47 @@
+{% extends 'campsubheader.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm" style="background-color: aliceblue;">
+        <div class="card-header text-white" style="background-color: rgb(26, 104, 91);">
+            <h4 class="mb-0" style="color: white;">Needs List</h4>
+        </div>
+        <div class="card-body">
+            <table id="basic-datatables" class="table table-striped table-bordered table-hover">
+                <thead class="thead-dark">
+
+                    <tr>
+                        <th>Needs</th>
+                        <th>Current Date</th>
+                        <th>Status</th>
+
+                        <th colspan="2">Options</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for need in needs %}
+                    <tr>
+                        <td>{{ need.needs }}</td>
+                        <td>{{ need.currentdate }}</td>
+                        {% if need.reply %}
+                        <td>{{ need.reply }}</td>
+                        <td><a class="btn btn-success"><strike>EDIT</strike></a> &nbsp;
+                            <a class="btn btn-danger"><strike>DELETE</strike></a>
+                        </td>
+                        {% else %}
+                        <td></td>
+                        <td><a href="{% url 'editneed' need.id %}" class="btn btn-success">EDIT</a> &nbsp;
+                            <a href="{% url 'deleteneed' need.id %}" class="btn btn-danger">DELETE</a>
+                        </td>
+                        {% endif %}
+                        {% empty %}
+                    <tr>
+                        <td colspan="9"><b>No details to display.</b></td>
+                    </tr>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

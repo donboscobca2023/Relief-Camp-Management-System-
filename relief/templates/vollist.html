@@ -1,0 +1,54 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+        <center>
+        <h1>Volunteer List</h1>
+        <table id="basic-datatables" class="display table table-striped table-hover">
+          <thead>
+        <tr>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>DOB</th>
+            <th>District</th>
+            <th>City</th>
+            <th>Contact</th>
+            <th>Approve</th>
+            <th>Reject</th>
+
+
+        </tr>
+        </thead>
+        <tbody>
+        {% for vol in vols %}
+        <tr>
+            <td>{{ vol.name }}</td>
+            <td>{{ vol.gender }}</td>
+            <td>{{ vol.dob }}</td>
+            <td>{{ vol.district }}</td>
+            <td>{{ vol.city }}</td>
+            <td>{{ vol.contact }}</td>
+
+            {% if vol.loginid.logstatus == 1 %}
+            <td>Approved</td>
+            {% else %}
+            <td>
+            <a href="{% url 'vol_approve' vol.loginid.id %}" class="btn btn-success">
+                <i class="fa fa-check" aria-hidden="true"></i>
+            </a>
+            </td>
+            {% endif %}
+            {% if vol.loginid.logstatus == 2 %}
+            <td>Rejected</td>
+            {% else %}
+            <td><a href="{% url 'vol_reject' vol.loginid.id %}" class="btn btn-danger">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </a></td>
+            {% endif %}
+
+
+        </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+        </center>
+
+{% endblock %}

@@ -1,0 +1,183 @@
+{% extends 'subheader.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <!-- <div class="card-header bg-success text-white text-center">
+                    <h4>Register</h4>
+                </div> -->
+                <div class="card-body">
+                  <h2 class="card-title text-center mb-4">User
+                        Registration</h2>
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Render form and form2 with Bootstrap styling -->
+
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label for="id_name" class="form-label">Name</label>
+                            <input type="text" name="name" id="id_name" class="form-control" required>
+                            {{ form2.name.errors }}
+                        </div>
+                        <div class="mb-3">
+    <label for="id_address" class="form-label">Address</label>
+    <input type="text" name="address" id="id_address" class="form-control" required>
+    {{ form2.address.errors }}
+</div>
+
+<div class="mb-3">
+    <label for="id_district" class="form-label">District</label>
+    <input type="text" name="district" id="id_district" class="form-control" required>
+    {{ form2.district.errors }}
+</div>
+
+<div class="mb-3">
+    <label for="id_city" class="form-label">City</label>
+    <input type="text" name="city" id="id_city" class="form-control" required>
+    {{ form2.city.errors }}
+</div>
+
+
+                        <!-- Contact -->
+                        <div class="mb-3">
+                            <label for="id_contact" class="form-label">Contact</label>
+                            <input type="number" name="contact" id="id_contact" class="form-control" required>
+                            {{ form2.contact.errors }}
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label">Email</label>
+                            <input type="email" name="email" id="id_email" class="form-control" required>
+                            {{ form.email.errors }}
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label for="id_password" class="form-label">Password</label>
+                            <input type="password" name="password" id="id_password" class="form-control" required>
+                            {{ form.password.errors }}
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-outline-success">Register</button>
+                        </div>
+
+                    </form>
+                </div>
+                <style>
+                    /* Unified helper text styling */
+                    .field-feedback {
+                        display: block;
+                        margin-top: .375rem;
+                        /* aligns with Bootstrap spacing */
+                        font-size: .875rem;
+                        /* same as .form-text */
+                    }
+
+                    .field-feedback.ok {
+                        color: #198754;
+                    }
+
+                    /* Bootstrap success */
+                    .field-feedback.error {
+                        color: #dc3545;
+                    }
+
+                    /* Bootstrap danger  */
+                </style>
+
+               <script>
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.querySelector('form[method="POST"]'); // or give it an id and select by #registerForm
+
+  function ensureFeedbackAfter(input) {
+    let fb = input.nextElementSibling;
+    if (!(fb && fb.matches('small.field-feedback'))) {
+      fb = document.createElement('small');
+      fb.className = 'field-feedback';
+      fb.setAttribute('data-feedback', 'true');
+      input.insertAdjacentElement('afterend', fb);
+    }
+    return fb;
+  }
+
+  function wireValidation(input, pattern, validMsg, invalidMsg, requiredMsg = '❌ This field is required') {
+    if (!input) return () => true;
+    const validate = () => {
+      const fb = ensureFeedbackAfter(input);
+      const value = (input.value || '').trim();
+
+      if (!value) {
+        fb.textContent = requiredMsg;
+        fb.classList.remove('ok'); fb.classList.add('error');
+        input.classList.remove('is-valid'); input.classList.add('is-invalid');
+        return false;
+      }
+      if (pattern && !pattern.test(value)) {
+        fb.textContent = '❌ ' + invalidMsg;
+        fb.classList.remove('ok'); fb.classList.add('error');
+        input.classList.remove('is-valid'); input.classList.add('is-invalid');
+        return false;
+      }
+      fb.textContent = '✅ ' + validMsg;
+      fb.classList.remove('error'); fb.classList.add('ok');
+      input.classList.remove('is-invalid'); input.classList.add('is-valid');
+      return true;
+    };
+    input.addEventListener('input', validate);
+    input.addEventListener('blur', validate);
+    validate();
+    return validate;
+  }
+
+  // ✅ Scope queries to THIS form (critical fix)
+  const vName = wireValidation(
+    form.querySelector('input[name="name"]'),
+    /^[A-Za-z ]+$/, 'Valid name', 'Name must contain only letters and spaces'
+  );
+
+  const vContact = wireValidation(
+    form.querySelector('input[name="contact"]'),
+    /^\d{10}$/, 'Valid phone number', 'Enter a valid 10-digit phone number'
+  );
+
+  const vEmail = wireValidation(
+    form.querySelector('input[name="email"]'),
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Valid email address', 'Enter a valid email address'
+  );
+
+  const vPassword = wireValidation(
+    form.querySelector('input[name="password"]'),
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/,
+    'Strong password', 'Password must include uppercase, lowercase, number, and special character'
+  );
+  const vDistrict = wireValidation(
+    form.querySelector('input[name="district"]'),
+    /^[A-Za-z ]+$/, 'Valid', 'Must contain only letters and spaces'
+  );
+
+  form.addEventListener('submit', function (e) {
+    const results = [vName(), vContact(), vEmail(), vPassword(),vDistrict()];
+    if (results.includes(false)) {
+      e.preventDefault();
+      const firstInvalid = ['name','contact','email','password','address','district','city']
+        .map(n => form.querySelector(`input[name="${n}"]`))
+        .find(inp => inp && inp.classList.contains('is-invalid'));
+      if (firstInvalid) firstInvalid.focus();
+    }
+  });
+});
+</script>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'campsubheader.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm" style="background-color: aliceblue;">
+        <div class="card-header text-white" style="background-color: rgb(26, 104, 91);">
+            <h4 class="mb-0" style="color: white;">Available Volunteers List</h4>
+        </div>
+        <div class="card-body">
+            <table id="basic-datatables" class="table table-striped table-bordered table-hover">
+                <thead class="thead-dark">
+                
+    <tr>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>DOB</th>
+        <th>District</th>
+        <th>City</th>
+        <th>Contact</th>
+        <th>Options</th>
+
+    </tr>
+    <tbody>
+    {% for vol in vols %}
+    <tr>
+        <td>{{ vol.volunteer_id.name }}</td>
+        <td>{{ vol.volunteer_id.gender }}</td>
+        <td>{{ vol.volunteer_id.dob }}</td>
+        <td>{{ vol.volunteer_id.district }}</td>
+        <td>{{ vol.volunteer_id.city }}</td>
+        <td>{{ vol.volunteer_id.contact }}</td>
+        {% if vol.assignstatus == 1 %}
+            <td>Assigned</td>
+        {% else %}
+
+        <td><a href="{% url 'campvolduty' vol.volunteer_id.id vol.id %}" class="btn btn-success">
+                Assign Duty
+            </a></td>
+        {% endif %}
+
+        {% empty %}
+        <tr>
+            <td colspan="9"><b>No details to display.</b></td>
+        </tr>
+
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+{% endblock %}

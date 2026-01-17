@@ -1,0 +1,103 @@
+{% extends 'usersubheader.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm" style="background-color: aliceblue;">
+        <div class="card-header text-white" style="background-color: rgb(26, 104, 91);">
+            <h4 class="mb-0" style="color: white;">Missing Person Details View</h4>
+        </div>
+        <div class="card-body">
+            <table id="basic-datatables" class="table table-striped table-bordered table-hover">
+                <thead class="thead-dark">
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Photo</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Contact</th>
+                        <th>District</th>
+                        <th>City</th>
+                        <th>Address</th>
+                        <th>Missing Date</th>
+                        <th>Missing Place</th>
+                        <th>currentdate</th>
+                        <th colspan="2">Options</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for missings in missing %}
+                    <tr>
+                        <td>{{ missings.name }}</td>
+                        <td><a href="{{ missings.photo.url }}" target="_blank">View</a></td>
+                        <td>{{ missings.age }}</td>
+                        <td>{{ missings.gender }}</td>
+                        <td>{{ missings.contact }}</td>
+                        <td>{{ missings.district }}</td>
+                        <td>{{ missings.city }}</td>
+                        <td>{{ missings.address }}</td>
+                        <td>{{ missings.missingdate }}</td>
+                        <td>{{ missings.missingplace }}</td>
+                        <td>{{ missings.currentdate }}</td>
+
+                        {% if missings.isfound and missings.found_in_camp %}
+
+                        <td><a class="btn btn-success"><strike>EDIT</strike></a></td>
+                        <td><a class="btn btn-danger"><strike>DELETE</strike></a></td>
+
+                        <td><b>
+                                <font color="green">Found in {{ missings.found_in_camp }}</font>
+                            </b></td>
+
+                        {% elif missings.isfound == False %}
+
+                        {% if missings.found_in_camp == "NotFound" %}
+
+                        {% if missings.status == 1 %}
+                        <td><a class="btn btn-success"><strike>EDIT</strike></a></td>
+                        <td><a class="btn btn-danger"><strike>DELETE</strike></a></td>
+                        <td><b>
+                                <font color="green">Found At Station. </font>
+                            </b></td>
+
+                        {% elif missings.status == 2 %}
+                        <td><a href="{% url 'edit_missing' missings.id %}" class="btn btn-success">EDIT</a></td>
+                        <td><a href="{% url 'delete_missing' missings.id %}" class="btn btn-danger">DELETE</a></td>
+                        <td><b>
+                                <font color="red">Not Found At Station. </font>
+                            </b></td>
+                        {% else %}
+                        <td><a href="{% url 'edit_missing' missings.id %}" class="btn btn-success">EDIT</a></td>
+                        <td><a href="{% url 'delete_missing' missings.id %}" class="btn btn-danger">DELETE</a></td>
+                        <td><b>
+                                <font color="red">Not Found. </font>
+                                <font color="green">Informed To Station</font>
+                            </b></td>
+                        {% endif %}
+
+                        {% else %}
+
+
+                        <td><a href="{% url 'edit_missing' missings.id %}" class="btn btn-success">EDIT</a></td>
+                        <td><a href="{% url 'delete_missing' missings.id %}" class="btn btn-danger">DELETE</a></td>
+                        <td><b>
+                                <font color="orange">Searching...</font>
+                            </b></td>
+
+
+                        {% endif %}
+
+                        {% endif %}
+                        {% empty %}
+                    <tr>
+                        <td colspan="9"><b>No missing persons to display.</b></td>
+                    </tr>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+            </table>
+            </div>
+            </div>
+            </div>
+           
+            {% endblock %}

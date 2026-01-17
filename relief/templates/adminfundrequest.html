@@ -1,0 +1,55 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+
+<table id="basic-datatables" class="display table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Description</th>
+            <th>Address</th>
+            <th>Village</th>
+            <th>Panchayat</th>
+            <th>Ward Number</th>
+            <th>House Number</th>
+            <th>Documents</th>
+            <th>Current Date</th>
+            <th>Options</th>
+            <th>Payment</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for funds in fund %}
+        <tr>
+            <td>{{ funds.userid.name }}</td>
+            <td>{{ funds.description }}</td>
+            <td>{{ funds.address }}</td>
+            <td>{{ funds.village }}</td>
+            <td>{{ funds.panchayat }}</td>
+            <td>{{ funds.wardnumber }}</td>
+            <td>{{ funds.housenumber }}</td>
+            <td><a href="{{ funds.file.url }}" target="_blank">View</a></td>
+            <td>{{ funds.currentdate }}</td>
+            {% if funds.status == 1 %}
+
+            <td>Approved</td>
+
+
+            {% if funds.paymentstatus == 1 %}
+            
+            <td>Paid</td>
+            {% else %}
+            <td><a href="{% url 'adminpayment' funds.id %}" class="btn btn-success">Payment</a></td>
+
+            {% endif %}
+
+
+            {% else %}
+            <td><a href="{% url 'adfundapprove' funds.id %}" class="btn btn-success">Approve</a></td>
+            {% endif %}
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</center>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+        <center>
+        <h1>User List</h1>
+        <table id="basic-datatables" class="display table table-striped table-hover">
+          <thead>
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>District</th>
+            <th>City</th>
+            <th>Contact</th>
+
+        </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.address }}</td>
+            <td>{{ user.district }}</td>
+            <td>{{ user.city }}</td>
+            <td>{{ user.contact }}</td>
+            
+
+        </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+        </center>
+{% endblock %}

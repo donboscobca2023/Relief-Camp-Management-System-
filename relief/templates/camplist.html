@@ -1,0 +1,51 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+
+        <center>
+        <h1>Camp List</h1>
+        <table id="basic-datatables" class="display table table-striped table-hover">
+          <thead>
+        <tr>
+            <th>Name</th>
+            <th>District</th>
+            <th>Panchayat</th>
+            <th>Taluk</th>
+            <th>Contact</th>
+            <th>Approve</th>
+            <th>Reject</th>
+
+        </tr>
+        </thead>
+        <tbody>
+        {% for camp in camps %}
+        <tr>
+            <td>{{ camp.name }}</td>
+            <td>{{ camp.district }}</td>
+            <td>{{ camp.panchayat }}</td>
+            <td>{{ camp.taluk }}</td>
+            <td>{{ camp.contact }}</td>
+            {% if camp.loginid.logstatus == 1 %}
+            <td>Approved</td>
+            {% else %}
+            <td>
+            <a href="{% url 'camp_approve' camp.loginid.id %}" class="btn btn-success">
+                <i class="fa fa-check" aria-hidden="true"></i>
+            </a>
+            </td>
+            {% endif %}
+            {% if camp.loginid.logstatus == 2 %}
+            <td>Rejected</td>
+            {% else %}
+            <td><a href="{% url 'camp_reject' camp.loginid.id %}" class="btn btn-danger">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </a></td>
+            {% endif %}
+
+        </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+        </center>
+
+
+{% endblock %}

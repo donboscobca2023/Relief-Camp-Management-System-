@@ -1,0 +1,46 @@
+{% extends 'campsubheader.html' %}
+{% block content %}
+<h2>Matching Refugees for "{{ missing.name }}"</h2>
+<p><strong>District:</strong> {{ missing.district }} | <strong>City:</strong> {{ missing.city }} | <strong>Contact:</strong> {{ missing.contact }}</p>
+
+{% if matches %}
+<div class="container mt-5">
+    <div class="card shadow-sm" style="background-color: aliceblue;">
+        <div class="card-header text-white" style="background-color: rgb(26, 104, 91);">
+            <h4 class="mb-0" style="color: white;">Missing Person Deatils</h4>
+        </div>
+        <div class="card-body">
+            <table id="basic-datatables" class="table table-striped table-bordered table-hover">
+                <thead class="thead-dark">
+        <tr>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>District</th>
+            <th>City</th>
+            <th>Contact</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in matches %}
+        <tr>
+            <td>{{ r.name }}</td>
+            <td>{{ r.gender }}</td>
+            <td>{{ r.district }}</td>
+            <td>{{ r.city }}</td>
+            <td>{{ r.contact }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'confirm' missing.id %}" class="btn btn-primary">Inform User</a>
+<p></p>
+{% else %}
+<p><em>No matching refugees found in your camp.</em></p>
+<a href="{% url 'noconfirm' missing.id %}" class="btn btn-primary">Inform User Not Found</a>
+{% endif %}
+
+<a href="{% url 'missingperson_camp' %}" class="btn btn-secondary">Back to List</a>
+</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+
+<h3>Latest Alerts</h3>
+<table id="basic-datatables" class="display table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Current Date</th>
+            <th>Alerts</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+            {% for alert in alerts %}
+            <tr>
+            <td>⚠️ {{ alert.currentdate }}</td>
+            <td> {{ alert.message }}</td>
+            {% empty %}
+            No alerts available.
+            </tr>
+            {% endfor %}
+
+        
+    </tbody>
+
+</table>
+{% endblock %}

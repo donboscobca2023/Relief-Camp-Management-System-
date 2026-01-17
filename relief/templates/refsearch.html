@@ -1,0 +1,53 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+
+
+    
+    <table id="basic-datatables" class="display table table-striped table-hover">
+        <thead>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Address</th>
+
+            <th>Contact</th>
+
+            <th>Gender</th>
+
+            
+
+        </tr>
+        </thead>
+        <tbody>
+
+        {% for refugee in refugees %}
+
+            <tr>
+
+                <td>{{ refugee.name }}</td>
+
+                <td>{{ refugee.address }}</td>
+
+                <td>{{ refugee.contact }}</td>
+
+                <td>{{ refugee.gender }}</td>
+
+                
+
+            </tr>
+
+        {% empty %}
+
+            <tr>
+
+                <td colspan="6">No results found.</td>
+
+            </tr>
+
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

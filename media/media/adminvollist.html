@@ -1,0 +1,39 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+
+<table id="basic-datatables" class="display table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>DOB</th>
+            <th>District</th>
+            <th>City</th>
+            <th>Contact</th>
+            <th>Options</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for vol in vols %}
+        <tr>
+            <td>{{ vol.name }}</td>
+            <td>{{ vol.gender }}</td>
+            <td>{{ vol.dob }}</td>
+            <td>{{ vol.district }}</td>
+            <td>{{ vol.city }}</td>
+            <td>{{ vol.contact }}</td>
+           
+
+
+            {% if vol.isavailable == 0%}
+            <td><a href="{% url 'assign' volid.id vol.id   %}" class="btn btn-success">Assign</a></td>
+            {% else %}
+            <td>Assigned</td>
+            {% endif %}
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</center>
+{% endblock %}

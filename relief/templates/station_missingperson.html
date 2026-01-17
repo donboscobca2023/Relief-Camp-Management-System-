@@ -1,0 +1,55 @@
+{% extends 'stationsubheader.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm" style="background-color: aliceblue;">
+        <div class="card-header text-white" style="background-color: rgb(26, 104, 91);">
+            <h4 class="mb-0" style="color: white;">Missing Person Details</h4>
+        </div>
+        <div class="card-body">
+            <table id="basic-datatables" class="table table-striped table-bordered table-hover">
+                <thead class="thead-dark">
+        <tr>
+            <th>Name</th>
+            <th>Photo</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Contact</th>
+            <th>District</th>
+            <th>City</th>
+            <th>Missing Date</th>
+            <th>Missing Place</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for miss in missing %}
+        <tr>
+            <td>{{ miss.name }}</td>
+            <td><a href="{{ miss.photo.url }}" target="_blank">View</a></td>
+            <td>{{ miss.age }}</td>
+            <td>{{ miss.gender }}</td>
+            <td>{{ miss.contact }}</td>
+            <td>{{ miss.district }}</td>
+            <td>{{ miss.city }}</td>
+            <td>{{ miss.missingdate }}</td>
+            <td>{{ miss.missingplace }}</td>
+            <td>{% if miss.status == 0 %}
+                <a class="btn btn-success" href="{% url 'found_person' miss.id %}">Found</a>
+                <a class="btn btn-danger" href="{% url 'notfound_person' miss.id %}">Not Found</a>
+                {% else %}
+                Replied
+            </td>
+            {% endif %}
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="9"><b>No details to display.</b></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+
+{% endblock %}

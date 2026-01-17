@@ -1,0 +1,28 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+
+        <table id="basic-datatables" class="display table table-striped table-hover">
+            <thead>
+        <tr>
+            <th>Camp Name</th>
+            <th>Volunteer Needs</th>
+            <th>Current Date</th>
+            <th>Options</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for volneed in volneeds %}
+        <tr>
+            <td>{{ volneed.campid.name }}</td>
+            <td>{{ volneed.volneeds }}</td>
+            <td>{{ volneed.currentdate }}</td>
+            <td><a href="{% url 'advollist' volneed.id  %}" class="btn btn-success">
+                Assign Volunteer
+                </a></td>
+
+        </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+        </center>
+{% endblock %}   

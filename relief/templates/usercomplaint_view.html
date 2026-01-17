@@ -1,0 +1,47 @@
+{% extends 'usersubheader.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm" style="background-color: aliceblue;">
+        <div class="card-header text-white" style="background-color: rgb(26, 104, 91);">
+            <h4 class="mb-0" style="color: white;">Complaint View</h4>
+        </div>
+        <div class="card-body">
+            <table id="basic-datatables" class="table table-striped table-bordered table-hover">
+                <thead class="thead-dark">
+
+                    <tr>
+                        <th>Complaint</th>
+                        <th>Current Date</th>
+                        <th>Status</th>
+
+                        <th colspan="2">Options</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for complaints in complaint %}
+                    <tr>
+                        <td>{{ complaints.complaint }}</td>
+                        <td>{{ complaints.currentdate }}</td>
+                        {% if complaints.reply %}
+                        <td>{{ complaints.reply }}</td>
+                        <td><a class="btn btn-success"><strike>EDIT</strike></a></td>
+                            <td><a class="btn btn-danger"><strike>DELETE</strike></a>
+                        </td>
+                        {% else %}
+                        <td></td>
+                        <td><a href="{% url 'edituser_complaint' complaints.id %}" class="btn btn-success">EDIT</a></td>
+                        <td><a href="{% url 'deleteuser_complaint' complaints.id %}" class="btn btn-danger">DELETE</a>
+                        </td>
+                        {% endif %}
+                        {% empty %}
+                    <tr>
+                        <td colspan="9"><b>No details to display.</b></td>
+                    </tr>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

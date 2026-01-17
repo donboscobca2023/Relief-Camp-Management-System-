@@ -1,0 +1,26 @@
+{% extends 'campsubheader.html' %}
+{% block content %}
+<div class="container mt-5" >
+    <div class="row justify-content-center" >
+        <div class="col-md-6" >
+            <div class="card shadow-sm" style="background-color: rgb(255, 255, 255);">
+                <div class="card-body" >
+                    <h2 class="card-title text-center mb-4">Needs Adding</h2>
+                    
+
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color: rgb(255, 0, 111);">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <center>
+            <button type="submit"  class="btn btn-outline-success">Submit</button>
+            </center>
+        </form>
+        </div>
+        </div>
+        </div>
+{% endblock %}    

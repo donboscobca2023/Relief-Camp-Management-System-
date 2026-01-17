@@ -1,0 +1,50 @@
+{% extends 'campsubheader.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm" style="background-color: aliceblue;">
+        <div class="card-header text-white" style="background-color: rgb(26, 104, 91);">
+            <h4 class="mb-0" style="color: white;">Refugee List</h4>
+        </div>
+        <div class="card-body">
+            <table id="basic-datatables" class="table table-striped table-bordered table-hover">
+                <thead class="thead-dark">
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Gender</th>
+                        <th>Picture</th>
+                        <th>Address</th>
+                        <th>District</th>
+                        <th>City</th>
+                        <th>Panchayat</th>
+                        <th>Contact</th>
+                        <th>Current Date</th>
+                        <th colspan="2">Options</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for refugee in refugees %}
+                    <tr>
+                        <td>{{ refugee.name }}</td>
+                        <td>{{ refugee.gender }}</td>
+                        <td><a href="{{ refugee.picture.url }}" target="_blank">View</a></td>
+                        <td>{{ refugee.address }}</td>
+                        <td>{{ refugee.district }}</td>
+                        <td>{{ refugee.city }}</td>
+                        <td>{{ refugee.panchayat }}</td>
+                        <td>{{ refugee.contact }}</td>
+                        <td>{{ refugee.currentdate }}</td>
+                        <td><a href="{% url 'editref' refugee.id %}" class="btn btn-success">EDIT</a></td>
+                        <td><a href="{% url 'deleteref' refugee.id %}" class="btn btn-danger">DELETE</a></td>
+                        {% empty %}
+                    <tr>
+                        <td colspan="9"><b>No details to display.</b></td>
+                    </tr>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

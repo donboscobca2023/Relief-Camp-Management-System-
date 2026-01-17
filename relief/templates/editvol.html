@@ -1,0 +1,131 @@
+{% extends 'volunteersubheader.html' %}
+{% block content %}
+<div class="container mt-5" >
+    <div class="row justify-content-center" >
+        <div class="col-md-6" >
+            <div class="card shadow-sm" style="background-color: rgb(255, 255, 255);">
+                <div class="card-body" >
+                    <h2 class="card-title text-center mb-4">Edit Volunteer Details</h2>
+                  
+
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color: rgb(255, 0, 111);">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {{ form1.as_p }}
+            <center>
+            <button type="submit"  class="btn btn-outline-success">Submit</button>
+            </center>
+        </form>
+        </div>
+        </div>
+        </div>
+        <style>
+                    /* Unified helper text styling */
+                    .field-feedback {
+                        display: block;
+                        margin-top: .375rem;
+                        /* aligns with Bootstrap spacing */
+                        font-size: .875rem;
+                        /* same as .form-text */
+                    }
+
+                    .field-feedback.ok {
+                        color: #198754;
+                    }
+
+                    /* Bootstrap success */
+                    .field-feedback.error {
+                        color: #dc3545;
+                    }
+
+                    /* Bootstrap danger  */
+                </style>
+
+               <script>
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.querySelector('form[method="POST"]'); // or give it an id and select by #registerForm
+
+  function ensureFeedbackAfter(input) {
+    let fb = input.nextElementSibling;
+    if (!(fb && fb.matches('small.field-feedback'))) {
+      fb = document.createElement('small');
+      fb.className = 'field-feedback';
+      fb.setAttribute('data-feedback', 'true');
+      input.insertAdjacentElement('afterend', fb);
+    }
+    return fb;
+  }
+
+  function wireValidation(input, pattern, validMsg, invalidMsg, requiredMsg = '❌ This field is required') {
+    if (!input) return () => true;
+    const validate = () => {
+      const fb = ensureFeedbackAfter(input);
+      const value = (input.value || '').trim();
+
+      if (!value) {
+        fb.textContent = requiredMsg;
+        fb.classList.remove('ok'); fb.classList.add('error');
+        input.classList.remove('is-valid'); input.classList.add('is-invalid');
+        return false;
+      }
+      if (pattern && !pattern.test(value)) {
+        fb.textContent = '❌ ' + invalidMsg;
+        fb.classList.remove('ok'); fb.classList.add('error');
+        input.classList.remove('is-valid'); input.classList.add('is-invalid');
+        return false;
+      }
+      fb.textContent = '✅ ' + validMsg;
+      fb.classList.remove('error'); fb.classList.add('ok');
+      input.classList.remove('is-invalid'); input.classList.add('is-valid');
+      return true;
+    };
+    input.addEventListener('input', validate);
+    input.addEventListener('blur', validate);
+    validate();
+    return validate;
+  }
+
+  // ✅ Scope queries to THIS form (critical fix)
+  const vName = wireValidation(
+    form.querySelector('input[name="name"]'),
+    /^[A-Za-z ]+$/, 'Valid name', 'Name must contain only letters and spaces'
+  );
+
+  const vContact = wireValidation(
+    form.querySelector('input[name="contact"]'),
+    /^\d{10}$/, 'Valid phone number', 'Enter a valid 10-digit phone number'
+  );
+
+  const vEmail = wireValidation(
+    form.querySelector('input[name="email"]'),
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Valid email address', 'Enter a valid email address'
+  );
+
+  const vPassword = wireValidation(
+    form.querySelector('input[name="password"]'),
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/,
+    'Strong password', 'Password must include uppercase, lowercase, number, and special character'
+  );
+  const vDistrict = wireValidation(
+    form.querySelector('input[name="district"]'),
+    /^[A-Za-z ]+$/, 'Valid', 'Must contain only letters and spaces'
+  );
+
+  form.addEventListener('submit', function (e) {
+    const results = [vName(), vContact(), vEmail(), vPassword(),vDistrict()];
+    if (results.includes(false)) {
+      e.preventDefault();
+      const firstInvalid = ['name','contact','email','password','address','district','city']
+        .map(n => form.querySelector(`input[name="${n}"]`))
+        .find(inp => inp && inp.classList.contains('is-invalid'));
+      if (firstInvalid) firstInvalid.focus();
+    }
+  });
+});
+</script>
+{% endblock %}    
